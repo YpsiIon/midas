@@ -1,0 +1,14 @@
+{
+  "name": "midas",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Self-hosted personal finance tracker on Cloudflare Workers + D1. Imports CSV and Norma 43 bank statements.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "import:preview": "node scripts/import-preview.ts",
+    "fixtures": "node scripts/make-demo-norma43.ts"
+  }
+}

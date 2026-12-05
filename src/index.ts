@@ -4,9 +4,10 @@
  * This file shows the shape of the router. Handlers are intentionally left as
  * stubs: see docs/api.md for the contract of each route.
  */
-import { verifyAccessJwt } from "./auth/access-jwt";
+import { verifyAccessJwt } from "./auth/access-jwt.ts";
+import { importStatement } from "./import/index.ts";
 
-export { ReadOnly } from "./rpc/read-only";
+export { ReadOnly } from "./rpc/read-only.ts";
 
 export interface Env {
   DB: D1Database;
@@ -20,7 +21,23 @@ type Handler = (req: Request, env: Env, params: Record<string, string>) => Promi
 const notImplemented: Handler = async () =>
   Response.json({ error: "not implemented in reference build" }, { status: 501 });
 
+/**
+ * POST /api/import/preview — body: raw statement file (CSV or Norma 43).
+ * Parses, categorizes and returns what would be imported. Stores nothing.
+ */
+const importPreview: Handler = async (req) => {
+  const text = await req.text();
+  if (text.length > 5_000_000) return Response.json({ error: "File too large" }, { status: 413 });
+  try {
+    return Response.json(importStatement(text));
+  } catch (e) {
+    return Response.json({ error: (e as Error).message }, { status: 422 });
+  }
+};
+
 const routes: Array<[string, RegExp, Handler]> = [
+  ["POST",   /^\/api\/import\/preview$/,          importPreview],
+  ["POST",   /^\/api\/import$/,                   notImplemented], // commit previewed rows to D1 (see ROADMAP)
   ["GET",    /^\/api\/state$/,                    notImplemented],
   ["POST",   /^\/api\/transactions$/,             notImplemented],
   ["PUT",    /^\/api\/transactions\/(?<id>\d+)$/, notImplemented],

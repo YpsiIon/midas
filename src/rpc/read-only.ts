@@ -6,7 +6,7 @@
  * access, so the only thing they can do is call getState().
  */
 import { WorkerEntrypoint } from "cloudflare:workers";
-import type { Env } from "../index";
+import type { Env } from "../index.ts";
 
 export class ReadOnly extends WorkerEntrypoint<Env> {
   /** Same data as GET /api/state. SELECT-only, fixed queries. */
