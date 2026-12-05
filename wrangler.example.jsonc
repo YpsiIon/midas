@@ -1,0 +1,25 @@
+// Copy to wrangler.jsonc and fill in your own values. Never commit the real file.
+{
+  "name": "midas",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+
+  // Only reachable through your custom domain protected by Access.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "routes": [{ "pattern": "midas.example.com", "custom_domain": true }],
+
+  "assets": { "directory": "./web" },
+
+  "d1_databases": [
+    { "binding": "DB", "database_name": "midas", "database_id": "<your-d1-id>" }
+  ],
+
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://<team>.cloudflareaccess.com"
+    // ACCESS_AUD_APP and ACCESS_AUD_INTAKE: set with `wrangler secret put`
+  },
+
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M.I.D.A.S. — demo dashboard</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#262a33; --text:#e8eaef; --muted:#8a90a0; --pos:#4ade80; --neg:#f87171; --acc:#e5b94e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:baseline; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.08em; color:var(--acc); }
+  header span { color:var(--muted); font-size:13px; }
+  main { max-width:1080px; margin:0 auto; padding:24px; display:grid; gap:16px; }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .value { font-size:24px; font-weight:600; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:760px){ .grid2 { grid-template-columns:1fr; } }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  td, th { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; }
+  th.num { text-align:right; }
+  .total td { font-weight:600; border-bottom:none; padding-top:12px; }
+  .total td.num { color:var(--acc); font-size:17px; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  td.num { text-align:right; }
+  .pos { color:var(--pos); } .neg { color:var(--neg); }
+  .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--acc); }
+  .tag { font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:1px 6px; margin-left:6px; }
+  footer { color:var(--muted); font-size:12px; text-align:center; padding:16px; }
+</style>
+</head>
+<body>
+<header><h1>M.I.D.A.S.</h1><span>Demo · fictional data · January 2026</span></header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid2">
+    <div class="card"><div class="label">Consumption by category</div><table id="cats"></table></div>
+    <div class="card"><div class="label">Net worth</div><table id="worth"></table></div>
+  </section>
+  <section class="card"><div class="label">Transactions</div><table id="txs"></table></section>
+</main>
+<footer>Static preview built from demo/demo-data.json. No real data.</footer>
+<script>
+const DATA = {
+  accounts:[{id:"checking",name:"Checking",balance_cents:184250},{id:"broker",name:"Broker",balance_cents:3120},{id:"robo",name:"Robo-advisor",balance_cents:0}],
+  investments:[{account:"broker",invested_self_cents:500000,current_value_cents:541230,pending_cash_cents:0},{account:"robo",invested_self_cents:300000,current_value_cents:318840,pending_cash_cents:1500}],
+  huchas:[{name:"Emergency fund",balance_cents:300000},{name:"Travel",balance_cents:62000}],
+  transactions:[
+    {date:"2026-01-01",account:"checking",amount_cents:185000,category:"Income",merchant:"ACME Corp",source:"manual",exclude_from_month:0},
+    {date:"2026-01-02",account:"checking",amount_cents:-65000,category:"Housing",merchant:"Landlord",source:"manual",exclude_from_month:0},
+    {date:"2026-01-03",account:"checking",amount_cents:-1099,category:"Subscriptions",merchant:"StreamFlix",source:"applepay",exclude_from_month:0},
+    {date:"2026-01-05",account:"checking",amount_cents:-4870,category:"Food",merchant:"FreshMart",source:"applepay",exclude_from_month:0},
+    {date:"2026-01-07",account:"checking",amount_cents:-1240,category:"Food",merchant:"Corner Bakery",source:"applepay",exclude_from_month:0},
+    {date:"2026-01-10",account:"checking",amount_cents:-5600,category:"Leisure",merchant:"Trattoria Demo",source:"applepay",exclude_from_month:0},
+    {date:"2026-01-11",account:"checking",amount_cents:2800,category:"Leisure",merchant:"Friend (shared bill)",source:"manual",exclude_from_month:0},
+    {date:"2026-01-12",account:"checking",amount_cents:-10000,category:"Savings",merchant:"Emergency fund",source:"manual",exclude_from_month:0},
+    {date:"2026-01-15",account:"checking",amount_cents:-20000,category:"Investment",merchant:"Broker",source:"manual",exclude_from_month:0},
+    {date:"2026-01-15",account:"broker",amount_cents:20000,category:"Investment",merchant:"From checking",source:"manual",exclude_from_month:0},
+    {date:"2026-01-18",account:"checking",amount_cents:-3500,category:"Transport",merchant:"Metro card",source:"applepay",exclude_from_month:0},
+    {date:"2026-01-20",account:"checking",amount_cents:-899,category:"Subscriptions",merchant:"CloudNotes",source:"applepay",exclude_from_month:0},
+    {date:"2026-01-24",account:"checking",amount_cents:-42000,category:"Leisure",merchant:"Festival tickets",source:"manual",exclude_from_month:1},
+    {date:"2026-01-27",account:"checking",amount_cents:-5320,category:"Food",merchant:"FreshMart",source:"applepay",exclude_from_month:0}
+  ]
+};
+const fmt = new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
+const eur = c => fmt.format(c/100);
+const NON = new Set(["Income","Savings","Investment"]);
+const tx = DATA.transactions;
+const income = tx.filter(t=>t.category==="Income").reduce((s,t)=>s+t.amount_cents,0);
+const regular = tx.filter(t=>!NON.has(t.category) && !t.exclude_from_month);
+const consumption = -regular.reduce((s,t)=>s+t.amount_cents,0);
+const oneOff = -tx.filter(t=>!NON.has(t.category) && t.exclude_from_month).reduce((s,t)=>s+t.amount_cents,0);
+const contributions = -tx.filter(t=>(t.category==="Savings"||t.category==="Investment") && t.amount_cents<0).reduce((s,t)=>s+t.amount_cents,0);
+const savings = income - consumption;
+const kpis = [["Income",income],["Consumption",consumption],["Monthly savings",savings],["Savings rate",null],["Contributions",contributions],["One-off",oneOff]];
+document.getElementById("kpis").innerHTML = kpis.map(([l,v])=>`<div class="card"><div class="label">${l}</div><div class="value">${v===null?Math.round(savings/income*100)+" %":eur(v)}</div></div>`).join("");
+const byCat = {};
+regular.forEach(t=>byCat[t.category]=(byCat[t.category]||0)-t.amount_cents);
+const max = Math.max(...Object.values(byCat));
+document.getElementById("cats").innerHTML = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<tr><td style="width:30%">${c}</td><td style="width:45%"><div class="bar"><i style="width:${v/max*100}%"></i></div></td><td class="num">${eur(v)}</td></tr>`).join("");
+const acc = DATA.accounts.reduce((s,a)=>s+a.balance_cents,0);
+const jars = DATA.huchas.reduce((s,h)=>s+h.balance_cents,0);
+const inv = DATA.investments.reduce((s,i)=>s+i.current_value_cents,0);
+const pend = DATA.investments.reduce((s,i)=>s+i.pending_cash_cents,0);
+document.getElementById("worth").innerHTML = [["Accounts",acc],["Savings jars",jars],["Investments",inv],["Pending cash",pend]].map(([l,v])=>`<tr><td>${l}</td><td class="num">${eur(v)}</td></tr>`).join("")+`<tr class="total"><td>Total</td><td class="num">${eur(acc+jars+inv+pend)}</td></tr>`;
+document.getElementById("txs").innerHTML = `<tr><th>Date</th><th>Merchant</th><th>Category</th><th class="num">Amount</th></tr>`+tx.slice().reverse().map(t=>`<tr><td>${t.date}</td><td>${t.merchant}${t.source==="applepay"?'<span class="tag">Apple Pay</span>':""}${t.exclude_from_month?'<span class="tag">one-off</span>':""}</td><td>${t.category}</td><td class="num ${t.amount_cents<0?"neg":"pos"}">${eur(t.amount_cents)}</td></tr>`).join("");
+</script>
+</body>
+</html>

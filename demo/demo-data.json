@@ -1,0 +1,49 @@
+{
+  "_note": "Fictional data for demos and tests. Not real.",
+  "accounts": [
+    { "id": "checking", "name": "Checking", "kind": "bank", "balance_cents": 184250 },
+    { "id": "broker", "name": "Broker", "kind": "broker", "balance_cents": 3120 },
+    { "id": "robo", "name": "Robo-advisor", "kind": "robo", "balance_cents": 0 }
+  ],
+  "investments": [
+    { "account": "broker", "invested_self_cents": 500000, "current_value_cents": 541230, "pending_cash_cents": 0, "value_updated_at": "2026-01-31" },
+    { "account": "robo", "invested_self_cents": 300000, "current_value_cents": 318840, "pending_cash_cents": 1500, "value_updated_at": "2026-01-28" }
+  ],
+  "investment_breakdown": [
+    { "account": "broker", "asset_name": "Global equity ETF", "current_value_cents": 412000 },
+    { "account": "broker", "asset_name": "Emerging markets ETF", "current_value_cents": 129230 },
+    { "account": "robo", "asset_name": "Indexed portfolio 80/20", "current_value_cents": 318840 }
+  ],
+  "huchas": [
+    { "id": 1, "name": "Emergency fund", "account": "checking", "balance_cents": 300000, "monthly_cents": 10000 },
+    { "id": 2, "name": "Travel", "account": "checking", "balance_cents": 62000, "monthly_cents": 5000 }
+  ],
+  "settings": {
+    "categories": {
+      "Income": ["Salary", "Freelance"],
+      "Housing": ["Rent", "Utilities"],
+      "Food": ["Groceries", "Bakery", "Restaurants"],
+      "Transport": ["Public transport", "Fuel"],
+      "Subscriptions": ["Streaming", "Software"],
+      "Leisure": ["Concerts", "Treats"],
+      "Savings": [],
+      "Investment": []
+    }
+  },
+  "transactions": [
+    { "id": 1, "date": "2026-01-01", "account": "checking", "amount_cents": 185000, "category": "Income", "subcategory": "Salary", "merchant": "ACME Corp", "source": "manual", "exclude_from_month": 0 },
+    { "id": 2, "date": "2026-01-02", "account": "checking", "amount_cents": -65000, "category": "Housing", "subcategory": "Rent", "merchant": "Landlord", "source": "manual", "exclude_from_month": 0 },
+    { "id": 3, "date": "2026-01-03", "account": "checking", "amount_cents": -1099, "category": "Subscriptions", "subcategory": "Streaming", "merchant": "StreamFlix", "source": "applepay", "exclude_from_month": 0 },
+    { "id": 4, "date": "2026-01-05", "account": "checking", "amount_cents": -4870, "category": "Food", "subcategory": "Groceries", "merchant": "FreshMart", "source": "applepay", "exclude_from_month": 0 },
+    { "id": 5, "date": "2026-01-07", "account": "checking", "amount_cents": -1240, "category": "Food", "subcategory": "Bakery", "merchant": "Corner Bakery", "source": "applepay", "exclude_from_month": 0 },
+    { "id": 6, "date": "2026-01-10", "account": "checking", "amount_cents": -5600, "category": "Leisure", "subcategory": "Restaurants", "merchant": "Trattoria Demo", "source": "applepay", "exclude_from_month": 0 },
+    { "id": 7, "date": "2026-01-11", "account": "checking", "amount_cents": 2800, "category": "Leisure", "subcategory": "Restaurants", "merchant": "Friend (shared bill)", "comment": "Their half of dinner", "source": "manual", "exclude_from_month": 0 },
+    { "id": 8, "date": "2026-01-12", "account": "checking", "amount_cents": -10000, "category": "Savings", "merchant": "Emergency fund", "source": "manual", "exclude_from_month": 0 },
+    { "id": 9, "date": "2026-01-15", "account": "checking", "amount_cents": -20000, "category": "Investment", "merchant": "Broker", "source": "manual", "exclude_from_month": 0 },
+    { "id": 10, "date": "2026-01-15", "account": "broker", "amount_cents": 20000, "category": "Investment", "merchant": "From checking", "source": "manual", "exclude_from_month": 0 },
+    { "id": 11, "date": "2026-01-18", "account": "checking", "amount_cents": -3500, "category": "Transport", "subcategory": "Public transport", "merchant": "Metro card", "source": "applepay", "exclude_from_month": 0 },
+    { "id": 12, "date": "2026-01-20", "account": "checking", "amount_cents": -899, "category": "Subscriptions", "subcategory": "Software", "merchant": "CloudNotes", "source": "applepay", "exclude_from_month": 0 },
+    { "id": 13, "date": "2026-01-24", "account": "checking", "amount_cents": -42000, "category": "Leisure", "subcategory": "Concerts", "merchant": "Festival tickets", "comment": "Once a year", "source": "manual", "exclude_from_month": 1 },
+    { "id": 14, "date": "2026-01-27", "account": "checking", "amount_cents": -5320, "category": "Food", "subcategory": "Groceries", "merchant": "FreshMart", "source": "applepay", "exclude_from_month": 0 }
+  ]
+}
