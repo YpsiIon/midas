@@ -6,7 +6,7 @@
 
 Own your financial history. Import the statements your bank already gives you, keep them in your own free Cloudflare account, and get a private dashboard. No aggregators, no scraping, no one else holding your data.
 
-[![tests](https://github.com/YpsiIon/midas/actions/workflows/test.yml/badge.svg)](https://github.com/YpsiIon/midas/actions/workflows/test.yml) ![status](https://img.shields.io/badge/status-early%20stage%2C%20active-yellow) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime](https://img.shields.io/badge/runtime-Cloudflare%20Workers-orange) ![imports](https://img.shields.io/badge/imports-CSV%20%C2%B7%20Norma%2043-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![tests](https://github.com/YpsiIon/midas/actions/workflows/test.yml/badge.svg)](https://github.com/YpsiIon/midas/actions/workflows/test.yml) ![status](https://img.shields.io/badge/status-early%20stage%2C%20active-yellow) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime](https://img.shields.io/badge/runtime-Cloudflare%20Workers-orange) ![imports](https://img.shields.io/badge/imports-CSV%20%C2%B7%20Norma%2043%20%C2%B7%20OFX-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 <img src="docs/assets/dashboard.png" alt="M.I.D.A.S. dashboard with fictional demo data" width="820">
 
@@ -32,7 +32,7 @@ M.I.D.A.S. takes a different route: **use the files your bank already lets you d
 
 | Area | What it does | Status |
 |---|---|---|
-| **Statement import** | CSV from any bank (auto-detected) and Spanish **Norma 43**, with integrity checks and duplicate detection | ✅ |
+| **Statement import** | CSV from any bank (auto-detected), Spanish **Norma 43** and **OFX/QFX**, with integrity checks and duplicate detection | ✅ |
 | Categorization | Rule-based, accent- and case-insensitive, editable | ✅ |
 | Apple Pay capture | iOS Shortcut sends each card payment as it happens | ✅ |
 | Dashboard | Income, consumption, savings rate, contributions, one-off expenses | ✅ |
@@ -40,7 +40,7 @@ M.I.D.A.S. takes a different route: **use the files your bank already lets you d
 | Security | Cloudflare Access + in-Worker JWT validation, single entry point | ✅ |
 | AI analysis | Read-only MCP connector so Claude can analyze, never modify: [`victor-mcp`](https://github.com/YpsiIon/victor-mcp) | ✅ |
 | Import screen in the web app | Drop a file, review, confirm | 🗺️ [v0.3](ROADMAP.md) |
-| OFX, CAMT.053, XLSX | More formats | 🗺️ [roadmap](ROADMAP.md) |
+| CAMT.053, XLSX | More formats | 🗺️ [roadmap](ROADMAP.md) |
 | One-command deploy | Template + setup wizard | 🗺️ [v0.4](ROADMAP.md) |
 
 ## Try the importer in 30 seconds
@@ -71,7 +71,7 @@ What the importer guarantees, and how to add your bank: [docs/importing.md](docs
 ```mermaid
 flowchart LR
     subgraph You
-      F[Bank statement<br/>CSV · Norma 43]
+      F[Bank statement<br/>CSV · Norma 43 · OFX]
       W[Web app]
       S[iOS Shortcut<br/>Apple Pay]
     end
@@ -101,7 +101,7 @@ Details: [architecture](docs/architecture.md) · [security](docs/security.md) ·
 ```
 midas/
 ├── src/
-│   ├── import/          # CSV + Norma 43 parsers, dedupe, categorization  ← working, tested
+│   ├── import/          # CSV, Norma 43 and OFX parsers, dedupe, categorization  ← working, tested
 │   ├── index.ts         # Worker router (incl. POST /api/import/preview)
 │   ├── auth/            # Access JWT validation
 │   ├── rpc/             # ReadOnly WorkerEntrypoint

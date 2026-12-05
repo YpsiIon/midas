@@ -8,7 +8,7 @@ M.I.D.A.S. imports the files your bank already lets you download. Nothing is scr
 |---|---|---|
 | **CSV** (any bank) | ✅ | Auto-detects delimiter, header row, date and number format. Spanish and English column names recognized. |
 | **Norma 43** (AEB / CSB Cuaderno 43) | ✅ | The standard fixed-width format offered by almost every Spanish bank. Integrity-checked against the file's own totals. |
-| OFX / QFX | 🗺️ planned | See [ROADMAP](../ROADMAP.md) |
+| **OFX / QFX** 1.x (SGML) and 2.x (XML) | ✅ | Multi-account files. Duplicates keyed by account + FITID (edge cases from [#3](https://github.com/YpsiIon/midas/issues/3)). |
 | CAMT.053 (ISO 20022) | 🗺️ planned | |
 | XLSX exports | 🗺️ planned | |
 

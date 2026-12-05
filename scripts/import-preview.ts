@@ -21,11 +21,14 @@ let text = new TextDecoder("utf-8").decode(buf);
 if (text.includes("�")) text = new TextDecoder("latin1").decode(buf);
 
 const res = importStatement(text);
+const multi = (res.accounts?.length ?? 0) > 1;
 const eur = (c?: number) => (c === undefined ? "" : (c / 100).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 
 console.log(`\nFormat: ${res.format}${res.account ? ` · account ${res.account.id ?? ""} ${res.account.name ?? ""} ${res.account.currency ?? ""}` : ""}`);
 if (res.opening_balance_cents !== undefined) console.log(`Opening ${eur(res.opening_balance_cents)} → closing ${eur(res.closing_balance_cents)}`);
+if (multi) console.log(`Accounts: ${res.accounts!.map((a) => a.id).join(", ")}`);
 console.table(res.transactions.map((t) => ({
+  ...(multi ? { account: t.account_ref } : {}),
   date: t.date,
   amount: eur(t.amount_cents),
   merchant: t.merchant.slice(0, 32),

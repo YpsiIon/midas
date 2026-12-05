@@ -15,14 +15,22 @@ export interface ImportedTransaction {
   /** Category guessed by rules, if any matched. */
   category?: string;
   subcategory?: string;
+  /** Masked source account, set when one file contains several accounts (OFX). */
+  account_ref?: string;
+  /** Bank-assigned transaction id (OFX FITID), unique within one account. */
+  external_id?: string;
   /** Stable id used to skip duplicates on re-import. */
   import_hash: string;
   source: "import";
 }
 
+export interface ImportAccount { id?: string; name?: string; currency?: string; closing_balance_cents?: number }
+
 export interface ImportResult {
-  format: "csv" | "norma43";
-  account?: { id?: string; name?: string; currency?: string };
+  format: "csv" | "norma43" | "ofx";
+  account?: ImportAccount;
+  /** Every account found in the file (OFX can hold several statements). */
+  accounts?: ImportAccount[];
   transactions: ImportedTransaction[];
   /** Non-fatal issues: skipped lines, balance mismatches, unknown codes. */
   warnings: string[];
