@@ -15,15 +15,15 @@ Status: **early stage, actively developed.** Items link to their GitHub issues.
 
 ## v0.3 · Import end to end
 
-- [ ] Commit previewed rows to D1 (`POST /api/import`) with per-account mapping
-- [ ] Import screen in the web app: drop a file, review, confirm
-- [ ] User-editable categorization rules, learned from manual corrections
-- [ ] OFX / QFX importer
+- [ ] Commit previewed rows to D1 (`POST /api/import`) with per-account mapping · [#1](https://github.com/YpsiIon/midas/issues/1)
+- [ ] Import screen in the web app: drop a file, review, confirm · [#2](https://github.com/YpsiIon/midas/issues/2)
+- [ ] User-editable categorization rules, learned from manual corrections · [#6](https://github.com/YpsiIon/midas/issues/6)
+- [ ] OFX / QFX importer · [#3](https://github.com/YpsiIon/midas/issues/3)
 - [ ] Latin-1 / Windows-1252 detection in the Worker (not only the CLI)
 
 ## v0.4 · One-command self-hosting
 
-- [ ] Deploy template: D1 migrations, Workers Assets, seed demo data
+- [ ] Deploy template: D1 migrations, Workers Assets, seed demo data · [#5](https://github.com/YpsiIon/midas/issues/5)
 - [ ] Step-by-step Cloudflare Access guide with screenshots
 - [ ] `npm run setup` wizard that writes `wrangler.jsonc`
 
@@ -42,4 +42,4 @@ Status: **early stage, actively developed.** Items link to their GitHub issues.
 
 ## Contributing a bank profile
 
-The most valuable contribution is a CSV profile or fixture for your bank. See [docs/importing.md](docs/importing.md#adding-your-bank).
+The most valuable contribution is a CSV profile or fixture for your bank ([#4](https://github.com/YpsiIon/midas/issues/4)). See [docs/importing.md](docs/importing.md#adding-your-bank).
